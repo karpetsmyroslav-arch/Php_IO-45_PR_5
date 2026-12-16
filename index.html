@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Практична №5 — Каталог рослин (AJAX + JSON)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="page">
+
+    <header class="page-header">
+        <h1>Каталог догляду за рослинами</h1>
+        <p class="subtitle">Практична №5 · дані завантажуються через <code>fetch</code> у форматі JSON, сторінка не перезавантажується</p>
+    </header>
+
+    <!-- Рослини, що потребують поливу: після «Полито» картка зникає зі списку -->
+    <section class="panel panel-alert" aria-labelledby="needs-title">
+        <h2 id="needs-title">Потребують поливу <span id="needs-count" class="count">…</span></h2>
+        <ul id="needs-water" class="needs-list" aria-live="polite">
+            <li class="placeholder">Завантаження…</li>
+        </ul>
+    </section>
+
+    <!-- Додавання: відправка через AJAX (event.preventDefault) -->
+    <section class="panel" aria-labelledby="add-title">
+        <h2 id="add-title">Додати рослину</h2>
+        <form id="add-form" class="form-row" novalidate>
+            <label class="field">
+                <span>Назва</span>
+                <input type="text" name="name" maxlength="100" required>
+                <small class="field-error" data-error-for="name"></small>
+            </label>
+            <label class="field field-narrow">
+                <span>Інтервал, днів</span>
+                <input type="number" name="watering_interval_days" min="1" max="365" required>
+                <small class="field-error" data-error-for="watering_interval_days"></small>
+            </label>
+            <label class="field field-narrow">
+                <span>Останній полив</span>
+                <input type="date" name="last_watered_at" required>
+                <small class="field-error" data-error-for="last_watered_at"></small>
+            </label>
+            <button type="submit" class="btn btn-primary">Додати</button>
+        </form>
+        <p id="form-status" class="status" role="status"></p>
+    </section>
+
+    <!-- Живий пошук за назвою + контейнер результатів -->
+    <section class="panel" aria-labelledby="list-title">
+        <div class="list-head">
+            <h2 id="list-title">Усі рослини <span id="results-count" class="count">…</span></h2>
+            <label class="search">
+                <span class="visually-hidden">Пошук за назвою</span>
+                <input type="search" id="search" placeholder="Пошук за назвою…" autocomplete="off">
+            </label>
+        </div>
+
+        <table id="results" class="table">
+            <thead>
+            <tr>
+                <th class="num">ID</th>
+                <th>Назва</th>
+                <th class="num">Інтервал, дн.</th>
+                <th>Останній полив</th>
+                <th>Стан</th>
+                <th></th>
+            </tr>
+            </thead>
+            <tbody aria-live="polite">
+            <tr class="placeholder"><td colspan="6">Завантаження…</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+</main>
+<script src="script.js"></script>
+</body>
+</html>
